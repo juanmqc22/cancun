@@ -1,0 +1,919 @@
+/* ============================================================
+   Marea — Sistemas para negocios turísticos de Cancún
+   Vanilla CSS, mobile-first, no build step.
+   Palette: deep sea blue + white + amber accent.
+   ============================================================ */
+
+:root {
+  /* Color */
+  --sea-950: #062231;
+  --sea-900: #0a3145;
+  --sea-800: #0e4258;
+  --sea-700: #175a76;
+  --sea-100: #d9e8ef;
+  --foam: #f3f8fa;
+  --white: #ffffff;
+  --ink: #12303f;
+  --ink-soft: #4b6674;
+  --line: #dde8ed;
+  --amber: #e8a33d;
+  --amber-deep: #c78320;
+  --amber-soft: rgba(232, 163, 61, 0.14);
+  --wa: #1fae55;
+  --wa-deep: #128c46;
+
+  /* Type: system font stack for performance */
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Layout */
+  --container: 68rem;
+  --radius: 16px;
+  --radius-lg: 22px;
+}
+
+/* ---------- Reset ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+/* ---------- Utilities ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.kicker {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--amber-deep);
+  margin-bottom: 0.75rem;
+}
+
+.section {
+  padding-block: 3.5rem;
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.section-sub {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+  max-width: 36rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-wa {
+  background: var(--wa);
+  color: var(--white);
+}
+
+.btn-wa svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-wa:hover {
+    background: var(--wa-deep);
+  }
+}
+
+.btn-ghost {
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: var(--white);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.btn-note {
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+  background: var(--sea-900);
+  color: var(--white);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.brand svg {
+  width: 1.7rem;
+  height: 1.7rem;
+}
+
+.site-nav {
+  display: none;
+  gap: 1.75rem;
+}
+
+.site-nav a {
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-nav a:hover {
+    color: var(--white);
+  }
+}
+
+.header-cta {
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 48rem) {
+  .site-nav {
+    display: flex;
+  }
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  background: linear-gradient(168deg, var(--sea-900) 0%, var(--sea-950) 78%);
+  color: var(--white);
+  overflow: hidden;
+}
+
+/* Subtle sun-glare accent in the deep water */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  right: -18%;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(232, 163, 61, 0.18),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  padding-block: 4rem 5.5rem;
+  max-width: 46rem;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--amber);
+  background: rgba(232, 163, 61, 0.12);
+  border: 1px solid rgba(232, 163, 61, 0.3);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  margin-bottom: 1.4rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 7.5vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.hero-sub {
+  margin-top: 1.2rem;
+  font-size: clamp(1.05rem, 3vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.hero-cta {
+  margin-top: 2rem;
+}
+
+.hero-cta .btn-note {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* Wave divider between hero and next section */
+.wave {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  margin-top: -1px;
+  color: var(--sea-950);
+  background: var(--white);
+}
+
+.wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Problem section ---------- */
+
+.cards {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 48rem) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.card {
+  background: var(--foam);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--sea-700);
+  margin-bottom: 1rem;
+}
+
+.card-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.card h3 {
+  font-size: 1.1rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.card p {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Solutions section ---------- */
+
+.solutions {
+  background: var(--foam);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.badge-live {
+  background: var(--wa);
+  color: var(--white);
+}
+
+.badge-soon {
+  background: var(--amber-soft);
+  color: var(--amber-deep);
+  border: 1px solid rgba(232, 163, 61, 0.35);
+}
+
+.product-main {
+  display: grid;
+  gap: 0;
+  margin-top: 2rem;
+  background: var(--sea-900);
+  color: var(--white);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+@media (min-width: 48rem) {
+  .product-main {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.product-main-body {
+  padding: 2rem 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .product-main-body {
+    padding: 2.75rem 2.5rem;
+  }
+}
+
+.product-main h3 {
+  margin-top: 1rem;
+  font-size: clamp(1.5rem, 4.5vw, 2rem);
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.product-main .product-for {
+  margin-top: 0.4rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.98rem;
+}
+
+.feature-list {
+  margin-top: 1.5rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.feature-list li {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.feature-list svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--amber);
+}
+
+.product-main .btn {
+  margin-top: 1.75rem;
+}
+
+/*
+  PHOTO PLACEHOLDER
+  Replace this gradient panel with a real photo of a marina / fishing
+  boat in Cancún: <img src="assets/nautica.jpg" alt="..." loading="lazy">
+  Keep it ~800px wide, compressed (WebP or quality-70 JPG).
+*/
+.product-main-media {
+  min-height: 11rem;
+  background:
+    radial-gradient(
+      120% 90% at 80% 10%,
+      rgba(232, 163, 61, 0.25),
+      transparent 55%
+    ),
+    linear-gradient(200deg, var(--sea-700), var(--sea-950) 85%);
+  position: relative;
+}
+
+.product-main-media::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 45%;
+  background: linear-gradient(
+    to top,
+    rgba(255, 255, 255, 0.07),
+    transparent
+  );
+}
+
+.products-secondary {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .products-secondary {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.product-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.product-card h3 {
+  margin-top: 0.9rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.product-card p {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  flex-grow: 1;
+}
+
+.link-more {
+  margin-top: 1.1rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--sea-700);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-more:hover {
+    color: var(--sea-900);
+  }
+}
+
+.product-main .link-more {
+  color: var(--amber);
+}
+
+/* ---------- How we work ---------- */
+
+.steps {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+  counter-reset: step;
+}
+
+@media (min-width: 48rem) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+.step {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.step::before {
+  counter-increment: step;
+  content: counter(step);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--sea-900);
+  color: var(--white);
+  font-weight: 800;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+
+.step h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.step p {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Trust section ---------- */
+
+.trust {
+  background: var(--sea-900);
+  color: var(--white);
+}
+
+.trust .section-sub {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.trust-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.trust-tags li {
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.testimonials {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 48rem) {
+  .testimonials {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.testimonial {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.testimonial blockquote {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.testimonial cite {
+  display: block;
+  margin-top: 0.9rem;
+  font-style: normal;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ---------- Final CTA ---------- */
+
+.final-cta .container {
+  text-align: center;
+  max-width: 42rem;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  background: var(--sea-950);
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.9rem;
+}
+
+.site-footer .container {
+  padding-block: 2.5rem;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer-links a {
+  text-decoration: none;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-links a:hover {
+    color: var(--white);
+  }
+}
+
+.footer-legal {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.6;
+}
+
+/* ---------- Floating WhatsApp button ---------- */
+
+.wa-float {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--wa);
+  color: var(--white);
+  box-shadow: 0 8px 24px rgba(6, 34, 49, 0.35);
+  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+}
+
+.wa-float svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.wa-float:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wa-float:hover {
+    background: var(--wa-deep);
+  }
+}
+
+/* ---------- Subpages ---------- */
+
+.page-hero {
+  background: linear-gradient(168deg, var(--sea-900) 0%, var(--sea-950) 85%);
+  color: var(--white);
+}
+
+.page-hero .container {
+  padding-block: 3.5rem 4.5rem;
+  max-width: 46rem;
+}
+
+.page-hero h1 {
+  margin-top: 1rem;
+  font-size: clamp(1.9rem, 6.5vw, 2.9rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.page-hero .hero-sub {
+  margin-top: 1rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 1.5rem;
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back-link:hover {
+    color: var(--white);
+  }
+}
+
+/* Day-with-the-system timeline (nautica) */
+.timeline {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0;
+  position: relative;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 1.75rem 2rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: 0.42rem;
+  top: 0.5rem;
+  bottom: -0.5rem;
+  width: 2px;
+  background: var(--line);
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--amber);
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+.timeline-time {
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--sea-700);
+  letter-spacing: 0.02em;
+}
+
+.timeline-item p {
+  margin-top: 0.25rem;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+/* FAQ (native <details>, no JS) */
+.faq {
+  margin-top: 2rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.faq details {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--foam);
+  overflow: hidden;
+}
+
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 1.1rem 1.25rem;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--sea-700);
+  transition: transform 200ms var(--ease-out);
+}
+
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq details p {
+  padding: 0 1.25rem 1.1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- Scroll reveal (progressive enhancement) ---------- */
+
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out);
+}
+
+html.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Stagger siblings inside grids */
+html.js .cards > [data-reveal]:nth-child(2),
+html.js .steps > [data-reveal]:nth-child(2),
+html.js .products-secondary > [data-reveal]:nth-child(2) {
+  transition-delay: 60ms;
+}
+
+html.js .cards > [data-reveal]:nth-child(3),
+html.js .steps > [data-reveal]:nth-child(3) {
+  transition-delay: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .btn,
+  .wa-float {
+    transition: background-color 160ms ease;
+  }
+}
