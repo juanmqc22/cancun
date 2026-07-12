@@ -129,7 +129,8 @@ a {
   font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
-  transition: transform 160ms var(--ease-out), background-color 160ms ease;
+  transition: transform 160ms var(--ease-out), background-color 160ms ease,
+    box-shadow 200ms var(--ease-out);
 }
 
 .btn:active {
@@ -139,6 +140,7 @@ a {
 .btn-wa {
   background: var(--wa);
   color: var(--white);
+  box-shadow: 0 8px 24px rgba(31, 174, 85, 0.3);
 }
 
 .btn-wa svg {
@@ -150,6 +152,7 @@ a {
 @media (hover: hover) and (pointer: fine) {
   .btn-wa:hover {
     background: var(--wa-deep);
+    box-shadow: 0 12px 30px rgba(31, 174, 85, 0.42);
   }
 }
 
@@ -239,7 +242,7 @@ a {
   overflow: hidden;
 }
 
-/* Subtle sun-glare accent in the deep water */
+/* Subtle sun-glare accent, slowly breathing in the deep water */
 .hero::before {
   content: "";
   position: absolute;
@@ -254,6 +257,17 @@ a {
     transparent 70%
   );
   pointer-events: none;
+  animation: glow-drift 16s ease-in-out infinite;
+}
+
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3rem, 2.25rem, 0) scale(1.12);
+  }
 }
 
 .hero .container {
@@ -858,6 +872,28 @@ a {
   display: none;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .faq summary {
+    transition: background-color 150ms ease;
+  }
+
+  .faq summary:hover {
+    background: rgba(18, 48, 63, 0.045);
+  }
+}
+
+/* Answer eases in when a question opens */
+.faq details[open] p {
+  animation: fade-down 250ms var(--ease-out) backwards;
+}
+
+@keyframes fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
 .faq summary::after {
   content: "+";
   font-size: 1.3rem;
@@ -876,44 +912,152 @@ a {
   font-size: 0.95rem;
 }
 
-/* ---------- Scroll reveal (progressive enhancement) ---------- */
+/* ---------- Motion: cinematic entrances ----------
+   Everything animates transform / opacity / filter only (GPU),
+   plays once, and is fully disabled under prefers-reduced-motion. */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Hero content cascades in on load — seen once per visit,
+   so it can afford a touch of drama. */
+.hero .container > *,
+.page-hero .container > * {
+  animation: rise-in 800ms var(--ease-out) backwards;
+}
+
+.hero .container > :nth-child(2),
+.page-hero .container > :nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.hero .container > :nth-child(3),
+.page-hero .container > :nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.hero .container > :nth-child(4),
+.page-hero .container > :nth-child(4) {
+  animation-delay: 300ms;
+}
+
+.page-hero .container > :nth-child(5) {
+  animation-delay: 380ms;
+}
+
+/* Floating WhatsApp button pops in after the hero settles.
+   Never from scale(0): things don't appear out of nothing. */
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.wa-float {
+  animation: float-in 450ms var(--ease-out) 800ms backwards;
+}
+
+/* ---------- Scroll reveal (progressive enhancement) ----------
+   Content is fully visible without JS; the `js` class gates the
+   hidden initial state. Uses a one-shot animation (not a transition)
+   so hover transforms on the same elements stay snappy afterwards. */
 
 html.js [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 550ms var(--ease-out), transform 550ms var(--ease-out);
 }
 
 html.js [data-reveal].is-visible {
   opacity: 1;
-  transform: none;
+  animation: rise-in 700ms var(--ease-out) backwards;
 }
 
-/* Stagger siblings inside grids */
-html.js .cards > [data-reveal]:nth-child(2),
-html.js .steps > [data-reveal]:nth-child(2),
-html.js .products-secondary > [data-reveal]:nth-child(2) {
-  transition-delay: 60ms;
+/* Stagger siblings inside grids and the timeline */
+html.js .cards > .is-visible:nth-child(2),
+html.js .steps > .is-visible:nth-child(2),
+html.js .products-secondary > .is-visible:nth-child(2),
+html.js .timeline > .is-visible:nth-child(2) {
+  animation-delay: 70ms;
 }
 
-html.js .cards > [data-reveal]:nth-child(3),
-html.js .steps > [data-reveal]:nth-child(3) {
-  transition-delay: 120ms;
+html.js .cards > .is-visible:nth-child(3),
+html.js .steps > .is-visible:nth-child(3),
+html.js .timeline > .is-visible:nth-child(3) {
+  animation-delay: 140ms;
 }
+
+html.js .cards > .is-visible:nth-child(4),
+html.js .timeline > .is-visible:nth-child(4) {
+  animation-delay: 210ms;
+}
+
+/* ---------- Hover micro-interactions (pointer devices only) ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  .card,
+  .product-card {
+    transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+  }
+
+  .card:hover,
+  .product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(6, 34, 49, 0.09);
+  }
+}
+
+/* ---------- Invisible details ---------- */
+
+::selection {
+  background: rgba(232, 163, 61, 0.4);
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+/* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
+  .hero .container > *,
+  .page-hero .container > *,
+  .hero::before,
+  .wa-float,
+  .faq details[open] p,
+  html.js [data-reveal].is-visible {
+    animation: none;
+  }
+
   html.js [data-reveal] {
     opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   .btn,
   .wa-float {
     transition: background-color 160ms ease;
+  }
+
+  .card,
+  .product-card {
+    transition: none;
   }
 }
