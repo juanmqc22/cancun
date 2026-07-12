@@ -37,4 +37,43 @@
   targets.forEach(function (el) {
     observer.observe(el);
   });
+
+  // 3D tilt: the hero phone leans toward the cursor with spring-like
+  // interpolation (lerp per frame), pointer devices only.
+  var scene = document.querySelector('.phone-scene');
+  var tilt = document.querySelector('.phone-tilt');
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+
+  if (scene && tilt && finePointer.matches) {
+    var BASE_Y = -14; // matches the CSS resting pose
+    var BASE_X = 6;
+    var targetY = BASE_Y;
+    var targetX = BASE_X;
+    var currentY = BASE_Y;
+    var currentX = BASE_X;
+    var rafId = null;
+
+    var frame = function () {
+      currentY += (targetY - currentY) * 0.08;
+      currentX += (targetX - currentX) * 0.08;
+      tilt.style.transform =
+        'rotateY(' + currentY.toFixed(2) + 'deg) rotateX(' + currentX.toFixed(2) + 'deg)';
+      if (Math.abs(targetY - currentY) > 0.05 || Math.abs(targetX - currentX) > 0.05) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        rafId = null;
+      }
+    };
+
+    window.addEventListener('pointermove', function (e) {
+      var rect = scene.getBoundingClientRect();
+      var dx = (e.clientX - (rect.left + rect.width / 2)) / window.innerWidth;
+      var dy = (e.clientY - (rect.top + rect.height / 2)) / window.innerHeight;
+      targetY = BASE_Y + dx * 26;
+      targetX = BASE_X - dy * 18;
+      if (!rafId) {
+        rafId = requestAnimationFrame(frame);
+      }
+    });
+  }
 })();

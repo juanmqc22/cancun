@@ -272,9 +272,24 @@ a {
 
 .hero .container {
   position: relative;
-  padding-block: 4rem 5.5rem;
-  max-width: 46rem;
+  z-index: 1;
+}
+
+.hero-grid {
+  display: grid;
+  gap: 3.5rem;
+  align-items: center;
+  padding-block: 3.5rem 6.5rem;
   text-align: center;
+}
+
+@media (min-width: 48rem) {
+  .hero-grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2.5rem;
+    padding-block: 5rem 8rem;
+    text-align: left;
+  }
 }
 
 .hero-eyebrow {
@@ -309,6 +324,231 @@ a {
 
 .hero-cta .btn-note {
   color: rgba(255, 255, 255, 0.65);
+}
+
+/* ---------- Hero: layered drifting waves (depth) ---------- */
+
+.hero-waves {
+  position: absolute;
+  inset: auto 0 -2px 0;
+  height: 5.5rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-waves svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 100%;
+}
+
+.wave-far {
+  color: rgba(217, 232, 239, 0.07);
+  animation: wave-drift 30s linear infinite;
+}
+
+.wave-near {
+  color: rgba(232, 163, 61, 0.1);
+  height: 72% !important;
+  animation: wave-drift 18s linear infinite;
+  animation-delay: -7s;
+}
+
+@keyframes wave-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Hero: 3D floating phone with live WhatsApp chat ---------- */
+
+.phone-scene {
+  position: relative;
+  width: max-content;
+  margin-inline: auto;
+  perspective: 1200px;
+}
+
+.phone-tilt {
+  transform: rotateY(-14deg) rotateX(6deg);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.phone-float {
+  animation: phone-float 7s ease-in-out infinite;
+}
+
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.75rem);
+  }
+}
+
+.phone {
+  position: relative;
+  width: clamp(14.5rem, 62vw, 17.5rem);
+  aspect-ratio: 9 / 18;
+  display: flex;
+  flex-direction: column;
+  background: #e5ddd5;
+  border: 6px solid #071b26;
+  border-radius: 2.2rem;
+  overflow: hidden;
+  box-shadow:
+    0 24px 60px rgba(3, 15, 22, 0.55),
+    0 4px 14px rgba(3, 15, 22, 0.35);
+}
+
+/* Static light sweep across the glass */
+.phone-glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.05) 28%,
+    transparent 42%
+  );
+  pointer-events: none;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #075e54;
+  color: var(--white);
+  padding: 0.9rem 0.85rem 0.65rem;
+}
+
+.chat-avatar svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.chat-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.chat-title strong {
+  font-size: 0.82rem;
+  letter-spacing: -0.01em;
+}
+
+.chat-title em {
+  font-style: normal;
+  font-size: 0.66rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.85rem 0.7rem;
+}
+
+.msg {
+  max-width: 86%;
+  padding: 0.5rem 0.65rem;
+  border-radius: 0.8rem;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+  transform-origin: bottom left;
+  animation: msg-cycle 18s var(--ease-out) infinite backwards;
+}
+
+.msg-in {
+  align-self: flex-start;
+  background: var(--white);
+  border-top-left-radius: 0.25rem;
+  color: #1d2b32;
+}
+
+.msg-out {
+  align-self: flex-end;
+  background: #dcf8c6;
+  border-top-right-radius: 0.25rem;
+  color: #1d2b32;
+  transform-origin: bottom right;
+}
+
+.msg-chip {
+  align-self: center;
+  background: #fff8ec;
+  border: 1px solid rgba(232, 163, 61, 0.45);
+  border-radius: 999px;
+  color: #8a5a12;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.4rem 0.8rem;
+  margin-top: 0.3rem;
+  box-shadow: none;
+  transform-origin: center bottom;
+}
+
+.chat-link {
+  color: #0b6bcb;
+  text-decoration: underline;
+}
+
+/* Conversation replays every 18s; delays keep messages in order */
+.msg:nth-child(1) { animation-delay: 0.8s; }
+.msg:nth-child(2) { animation-delay: 2.6s; }
+.msg:nth-child(3) { animation-delay: 4.6s; }
+.msg:nth-child(4) { animation-delay: 6.4s; }
+.msg:nth-child(5) { animation-delay: 8.8s; }
+
+@keyframes msg-cycle {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  2.5%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.phone-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -1.9rem;
+  width: 72%;
+  height: 1.5rem;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), transparent);
+  transform: translateX(-50%);
+  filter: blur(7px);
+  animation: shadow-pulse 7s ease-in-out infinite;
+}
+
+@keyframes shadow-pulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translateX(-50%) scale(0.82);
+    opacity: 0.65;
+  }
 }
 
 /* Wave divider between hero and next section */
@@ -499,6 +739,44 @@ a {
     rgba(255, 255, 255, 0.07),
     transparent
   );
+}
+
+/* Floating booking confirmation over the media panel */
+.media-chip {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 0.8rem 1.1rem;
+  box-shadow: 0 16px 40px rgba(3, 15, 22, 0.35);
+  white-space: nowrap;
+  animation: chip-float 6s ease-in-out infinite;
+}
+
+.media-chip strong {
+  color: var(--wa-deep);
+  font-size: 0.85rem;
+}
+
+.media-chip span {
+  color: var(--ink-soft);
+  font-size: 0.74rem;
+}
+
+@keyframes chip-float {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  50% {
+    transform: translate(-50%, calc(-50% - 0.5rem));
+  }
 }
 
 .products-secondary {
@@ -931,28 +1209,33 @@ a {
 
 /* Hero content cascades in on load — seen once per visit,
    so it can afford a touch of drama. */
-.hero .container > *,
+.hero-copy > *,
 .page-hero .container > * {
   animation: rise-in 800ms var(--ease-out) backwards;
 }
 
-.hero .container > :nth-child(2),
+.hero-copy > :nth-child(2),
 .page-hero .container > :nth-child(2) {
   animation-delay: 100ms;
 }
 
-.hero .container > :nth-child(3),
+.hero-copy > :nth-child(3),
 .page-hero .container > :nth-child(3) {
   animation-delay: 200ms;
 }
 
-.hero .container > :nth-child(4),
+.hero-copy > :nth-child(4),
 .page-hero .container > :nth-child(4) {
   animation-delay: 300ms;
 }
 
 .page-hero .container > :nth-child(5) {
   animation-delay: 380ms;
+}
+
+/* The phone drifts in last, slightly deeper */
+.hero-visual {
+  animation: rise-in 950ms var(--ease-out) 380ms backwards;
 }
 
 /* Floating WhatsApp button pops in after the hero settles.
@@ -983,7 +1266,29 @@ html.js [data-reveal] {
 
 html.js [data-reveal].is-visible {
   opacity: 1;
-  animation: rise-in 700ms var(--ease-out) backwards;
+  animation: rise-in-3d 750ms var(--ease-out) backwards;
+}
+
+/* Cards swing up from a slight 3D pitch; the shared vanishing
+   point on the parent grid makes rows feel like one surface. */
+@keyframes rise-in-3d {
+  from {
+    opacity: 0;
+    transform: translateY(28px) rotateX(9deg);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.cards,
+.steps,
+.products-secondary,
+.timeline {
+  perspective: 1100px;
 }
 
 /* Stagger siblings inside grids and the timeline */
@@ -1038,9 +1343,15 @@ html.js .timeline > .is-visible:nth-child(4) {
     scroll-behavior: auto;
   }
 
-  .hero .container > *,
+  .hero-copy > *,
+  .hero-visual,
   .page-hero .container > *,
   .hero::before,
+  .hero-waves svg,
+  .phone-float,
+  .phone-shadow,
+  .msg,
+  .media-chip,
   .wa-float,
   .faq details[open] p,
   html.js [data-reveal].is-visible {
